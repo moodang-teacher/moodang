@@ -52,9 +52,8 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           headerRef.current,
@@ -71,9 +70,10 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
       }, headerRef);
 
       return () => ctx.revert();
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
-    return () => mm.revert();
+    return cleanupAnimations;
   }, []);
 
   useEffect(() => {

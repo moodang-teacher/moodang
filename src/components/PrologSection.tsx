@@ -15,9 +15,8 @@ export default function PrologSection() {
   const textColumnRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       const ctx = gsap.context(() => {
         const lines = textColumnRef.current?.querySelectorAll('[data-prolog-line]');
 
@@ -179,9 +178,10 @@ export default function PrologSection() {
       }, sectionRef);
 
       return () => ctx.revert();
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
-    return () => mm.revert();
+    return cleanupAnimations;
   }, []);
 
   return (

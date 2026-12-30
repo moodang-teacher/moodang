@@ -39,18 +39,16 @@ export default function ContactFooter() {
             aria-label="전화번호 010-3268-0088"
             className="contact-marquee-wrap mt-5 sm:mt-7 self-stretch -mx-6 sm:-mx-10 md:-mx-14 lg:-mx-16 overflow-hidden block text-[7.1vw] sm:text-[6.8vw] md:text-[6.3vw] lg:text-[6.4vw] font-bold tracking-[-0.035em] leading-[1.08] whitespace-nowrap text-[#EAE5DC] hover:text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A52A43]"
           >
-            <span className="contact-marquee-track motion-reduce:w-full motion-reduce:justify-center">
+            <span className="contact-marquee-track">
               {[0, 1, 2, 3].map((idx) => (
                 <span
                   key={idx}
                   aria-hidden={idx > 0 ? true : undefined}
-                  className={`inline-flex items-center shrink-0 ${
-                    idx > 0 ? 'motion-reduce:hidden' : ''
-                  }`}
+                  className="inline-flex items-center shrink-0"
                 >
                   공일공<span className="text-[#A52A43]">.</span>삼이육팔
                   <span className="text-[#A52A43]">.</span>공공팔팔
-                  <span className="text-[#A52A43] motion-reduce:hidden">.</span>
+                  <span className="text-[#A52A43]">.</span>
                 </span>
               ))}
             </span>

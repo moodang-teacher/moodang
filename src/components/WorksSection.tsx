@@ -50,9 +50,8 @@ export default function WorksSection() {
     const stageEl = marqueeStageRef.current;
     if (!sectionEl || !headerEl || !stageEl) return;
 
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       const ctx = gsap.context(() => {
         const headerReveal = headerEl.querySelectorAll('[data-works-reveal]');
         const trackTweens: gsap.core.Tween[] = [];
@@ -173,9 +172,10 @@ export default function WorksSection() {
       }, sectionEl);
 
       return () => ctx.revert();
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
-    return () => mm.revert();
+    return cleanupAnimations;
   }, []);
 
   return (
@@ -222,7 +222,7 @@ export default function WorksSection() {
       {/* Right-Tilted Diagonal Marquee Streams (Right -> Left) */}
       <div
         ref={marqueeStageRef}
-        className="relative z-10 w-full overflow-hidden py-10 md:py-14 motion-reduce:hidden"
+        className="relative z-10 w-full overflow-hidden py-10 md:py-14"
       >
         {/* Left & Right Black-Navy Edge Vignettes */}
         <div
@@ -284,22 +284,6 @@ export default function WorksSection() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Reduced-Motion Accessible List Fallback */}
-      <div className="hidden motion-reduce:block relative z-10 w-full max-w-[1040px] mx-auto px-6 sm:px-10">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
-          {PROJECTS.map((project) => (
-            <li key={project.index} className="flex items-baseline gap-3">
-              <span className="font-display text-xs font-medium tabular-nums text-[#A52A43]">
-                {project.index}
-              </span>
-              <span className="text-sm sm:text-base font-medium text-[#EAE5DC]">
-                {project.title}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

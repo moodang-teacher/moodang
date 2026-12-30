@@ -43,12 +43,11 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
   const [videoFailed, setVideoFailed] = useState(false);
 
   useLayoutEffect(() => {
-    const mm = gsap.matchMedia();
     const heroEl = sectionRef.current;
     let isHeroCovered = false;
     let setEffectsCovered: ((covered: boolean) => void) | undefined;
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       let headlineSplit: SplitText | null = null;
       let breathingTween: gsap.core.Tween | undefined;
       let glowTween: gsap.core.Tween | undefined;
@@ -528,11 +527,8 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
         headlineSplit?.revert();
         ctx.revert();
       };
-    });
-
-    mm.add('(prefers-reduced-motion: reduce)', () => {
-      gsap.set(preloaderRef.current, { display: 'none' });
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
     const setHeroCovered = (covered: boolean) => {
       if (covered === isHeroCovered) return;
@@ -558,7 +554,7 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
     return () => {
       coverTrigger.kill();
       heroEl?.removeAttribute('data-hero-covered');
-      mm.revert();
+      cleanupAnimations();
     };
   }, []);
 
@@ -574,7 +570,7 @@ export default function HeroSection({ onExplore }: HeroSectionProps) {
           ref={preloaderRef}
           aria-hidden="true"
           data-hero-splash
-          className="fixed inset-0 z-[100] bg-[#0C121B] flex items-center justify-center motion-reduce:hidden"
+          className="fixed inset-0 z-[100] bg-[#0C121B] flex items-center justify-center"
         >
           <div ref={lockupRef} className="flex flex-col items-center justify-center gap-5">
             <svg

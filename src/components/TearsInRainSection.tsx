@@ -236,9 +236,8 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
 
   // Hero-matched cinema effects: camera breathing, ember pulse, SF glitch bursts, 35mm flicker/scratches, cursor parallax
   useEffect(() => {
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       let cameraTween: gsap.core.Tween | undefined;
       let emberTween: gsap.core.Tween | undefined;
       const ctx = gsap.context(() => {
@@ -496,9 +495,10 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
         removeMouseListener?.();
         ctx.revert();
       };
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
-    return () => mm.revert();
+    return cleanupAnimations;
   }, []);
 
   useImperativeHandle(
@@ -728,7 +728,7 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
       id="tears_in_rain"
       ref={sectionRef}
       aria-label="Blade Runner Tears in Rain"
-      className="motion-safe:absolute motion-safe:inset-0 motion-safe:h-full motion-reduce:relative motion-reduce:h-dvh z-30 w-full overflow-hidden text-[#EAE5DC]"
+      className="absolute inset-0 h-full z-30 w-full overflow-hidden text-[#EAE5DC]"
     >
       {/* Dimming #0C121B veil over About Me behind the expanding slit */}
       <div
@@ -740,10 +740,10 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
       {/* Centered horizontal strip expanding vertically (up & down) to 100% fullscreen */}
       <div
         ref={slitStageRef}
-        className="absolute inset-x-0 top-[50%] bottom-[50%] motion-reduce:top-0 motion-reduce:bottom-0 z-10 w-full overflow-hidden bg-[#0C121B] will-change-[top,bottom]"
+        className="absolute inset-x-0 top-[50%] bottom-[50%] z-10 w-full overflow-hidden bg-[#0C121B] will-change-[top,bottom]"
       >
         {/* Fixed full-viewport inner video frame so slit opening crops cleanly without squishing */}
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full motion-safe:h-[var(--pinned-stage-height,100dvh)] motion-reduce:h-dvh">
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[var(--pinned-stage-height,100dvh)]">
           {/* Fallback atmospheric black-navy + moonlight + deep crimson glow */}
           <div
             aria-hidden="true"
@@ -872,7 +872,7 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
                   isFinal
                     ? 'font-black text-[#EAE5DC]'
                     : 'font-extrabold text-[#EAE5DC]'
-                } motion-reduce:hidden`}
+                }`}
               >
                 {words.map((word, wIdx) => (
                   <span
@@ -902,24 +902,6 @@ export default function TearsInRainSection({ ref }: TearsInRainSectionProps) {
             );
           })}
 
-          {/* Static complete quote fallback when prefers-reduced-motion is enabled */}
-          <blockquote className="hidden motion-reduce:block space-y-2 font-display text-lg sm:text-2xl md:text-3xl font-extrabold text-[#EAE5DC] drop-shadow-[0_4px_18px_rgba(7,11,17,0.95)]">
-            {TEARS_LINES.map((line, index) => (
-              <p
-                key={line}
-                className={
-                  index === TEARS_LINES.length - 1
-                    ? 'pt-2 font-black text-[#EAE5DC]'
-                    : undefined
-                }
-              >
-                {line}
-              </p>
-            ))}
-            <p className="tears-tribute pt-3 text-[9px] sm:text-[10px] md:text-[11px] font-medium tracking-[0.14em] text-[#D7D0C3]/85">
-              {RIP_TRIBUTE_TEXT}
-            </p>
-          </blockquote>
         </div>
       </div>
     </section>

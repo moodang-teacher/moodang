@@ -111,11 +111,6 @@ export default function SkullTop({
     const bubbleEl = bubbleRef.current;
     if (!btnEl || isLaunchingRef.current) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      onNavigate(pickRandomMenu());
-      return;
-    }
-
     isLaunchingRef.current = true;
     setIsPaused(true);
 

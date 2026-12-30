@@ -41,9 +41,8 @@ export default function EpilogueSection() {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
 
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       let quoteSplit: SplitText | null = null;
 
       const ctx = gsap.context(() => {
@@ -164,9 +163,10 @@ export default function EpilogueSection() {
         quoteSplit?.revert();
         ctx.revert();
       };
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
-    return () => mm.revert();
+    return cleanupAnimations;
   }, []);
 
   // Early-web ASCII + Bayer Pixel Matrix Renderer with Live Mouse Tracking
@@ -179,7 +179,6 @@ export default function EpilogueSection() {
     const ctx2d = canvas.getContext('2d');
     if (!ctx2d) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const offscreen = document.createElement('canvas');
     const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
     if (!offCtx) return;
@@ -328,7 +327,7 @@ export default function EpilogueSection() {
           const dist = Math.hypot(dx, dy);
 
           // Inject subtle kinetic ASCII scramble + pixel ripple when pointer passes over active bust cells
-          if (!reducedMotion && pointer.active && dist < interactionRadius) {
+          if (pointer.active && dist < interactionRadius) {
             const proximity = 1 - dist / interactionRadius;
             const impulse = proximity * Math.min(1, 0.28 + pointer.speed * 0.055);
             if (impulse > energy[idx]) {
@@ -421,7 +420,7 @@ export default function EpilogueSection() {
         }
       }
 
-      if (!reducedMotion && isVisible) {
+      if (isVisible) {
         const settling =
           Math.abs(pointer.targetX - pointer.x) > 0.35 ||
           Math.abs(pointer.targetY - pointer.y) > 0.35 ||
@@ -451,7 +450,7 @@ export default function EpilogueSection() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (reducedMotion || !grid) return;
+      if (!grid) return;
       const rect = stageEl.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
@@ -462,7 +461,6 @@ export default function EpilogueSection() {
     };
 
     const onPointerLeave = () => {
-      if (reducedMotion) return;
       pointer.active = false;
       pointer.targetX = stageW * 0.52;
       pointer.targetY = stageH * 0.36;

@@ -177,17 +177,6 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .cinema-grain,
-  .skull-spin,
-  .contact-marquee-track {
-    animation: none;
-  }
-}
-
 .prolog-top-feather {
   -webkit-mask-image: linear-gradient(
     to bottom,

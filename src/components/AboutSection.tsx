@@ -485,9 +485,8 @@ export default function AboutSection() {
       }
     };
 
-    const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setupAnimations = () => {
       const ctx = gsap.context(() => {
         const revealItems = aboutContentEl.querySelectorAll('[data-about-reveal]');
         let isCoveredByTears = false;
@@ -995,17 +994,12 @@ export default function AboutSection() {
       }, stageEl);
 
       return () => ctx.revert();
-    });
-
-    mm.add('(prefers-reduced-motion: reduce)', () => {
-      gsap.set(makgeolliLayerEl, { autoAlpha: 0 });
-      gsap.set(aboutMeLayerEl, { autoAlpha: 1 });
-      applyPortraitFrame(0);
-    });
+    };
+    const cleanupAnimations = setupAnimations();
 
     return () => {
       isDestroyed = true;
-      mm.revert();
+      cleanupAnimations();
       stopLoop();
       stopPortraitLoop();
       clearBottles();
@@ -1021,17 +1015,17 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <div className="relative z-[35] motion-safe:-mt-[var(--pinned-stage-height,100dvh)]">
+    <div className="relative z-[35] -mt-[var(--pinned-stage-height,100dvh)]">
       <div
         ref={stageRef}
         data-about-stage
-        className="relative motion-safe:h-[var(--pinned-stage-height,100dvh)] motion-safe:min-h-[var(--pinned-stage-height,100dvh)] w-full overflow-hidden bg-[#0C121B] text-[#D7D0C3]"
+        className="relative h-[var(--pinned-stage-height,100dvh)] min-h-[var(--pinned-stage-height,100dvh)] w-full overflow-hidden bg-[#0C121B] text-[#D7D0C3]"
       >
         <section
           id="about"
           ref={sectionRef}
           aria-label="About Me"
-          className="motion-safe:absolute motion-safe:inset-0 motion-safe:h-full motion-reduce:relative motion-reduce:h-dvh z-10 w-full overflow-hidden bg-[#0C121B] text-[#D7D0C3]"
+          className="absolute inset-0 h-full z-10 w-full overflow-hidden bg-[#0C121B] text-[#D7D0C3]"
         >
         {/* BEAT 1: B-Movie Comedy Makgeolli Avalanche Stage */}
         <div

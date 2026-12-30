@@ -119,12 +119,9 @@ export default function PortfolioSection() {
   const [works, setWorks] = useState<CurvedArtwork[]>([]);
   const [selectedWork, setSelectedWork] = useState<CurvedArtwork | null>(null);
   const [hoveredWork, setHoveredWork] = useState<CurvedArtwork | null>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
   const [webglFailed, setWebglFailed] = useState(false);
   const [galleryNearby, setGalleryNearby] = useState(false);
-  const useGrid = prefersReducedMotion || webglFailed;
+  const useGrid = webglFailed;
   const galleryProgressRef = useRef(0);
 
   const selectedWorkRef = useRef<CurvedArtwork | null>(null);
@@ -151,14 +148,6 @@ export default function PortfolioSection() {
     return () => {
       active = false;
     };
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   useEffect(() => {
@@ -1195,7 +1184,7 @@ export default function PortfolioSection() {
           </div>
         </>
       ) : (
-        /* Reduced-Motion Accessible Grid of All Cohort Student Works */
+        /* Grid fallback when WebGL is unavailable */
         <div className="relative z-10 w-full py-20 px-6 sm:px-10">
           <div className="max-w-[1160px] mx-auto">
             <div className="text-center mb-14 [--section-title-size:2.25rem] sm:[--section-title-size:3rem]">
